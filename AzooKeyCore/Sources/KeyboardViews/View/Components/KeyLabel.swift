@@ -38,6 +38,9 @@ public struct DirectionalKeyLabel: View {
         if let label {
             Text(label)
                 .font(font)
+                .foregroundStyle(.gray)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
         }
     }
 
@@ -56,10 +59,13 @@ public struct DirectionalKeyLabel: View {
                 Spacer(minLength: 0)
                 self.optionalLabel(directions.bottom, font: subFont)
             }
+            .padding(.vertical, 3)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             Text(main)
                 .font(font)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
